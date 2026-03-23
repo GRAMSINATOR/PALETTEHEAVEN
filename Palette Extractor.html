@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///D:/0_DOWNLAOD/2_VIBE_CODE/PALETTE%20HEAVEN/palette-extractor.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palette Extractor</title>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --bg-elevated: rgba(17, 20, 27, 0.84);
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --panel: rgba(13, 16, 22, 0.92);
+      --panel-2: rgba(21, 25, 33, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f1ea;
+      --muted: rgba(244, 241, 234, 0.62);
+      --muted-strong: rgba(244, 241, 234, 0.78);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --transition: 180ms ease;
+      --font-ui: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Georgia", "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(110, 138, 179, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(121, 157, 131, 0.08), transparent 26%),
+        linear-gradient(180deg, #0a0d12 0%, #07080b 100%);
+      color: var(--text);
+      font-family: var(--font-ui);
+    }
+
+    body {
+      padding: 48px 20px 80px;
+    }
+
+    .app-shell {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-bottom: 28px;
+      padding: 8px 2px 12px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      max-width: 720px;
+      color: var(--muted-strong);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.02fr) minmax(320px, 0.98fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-elevated), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 18%);
+      pointer-events: none;
+    }
+
+    .panel-inner {
+      position: relative;
+      padding: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .panel-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .drop-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .textarea-wrap {
+      position: relative;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 560px;
+      resize: vertical;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)),
+        rgba(8, 10, 14, 0.92);
+      color: var(--text);
+      font: 500 0.98rem/1.65 Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+      letter-spacing: 0.01em;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    textarea:focus {
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.04);
+    }
+
+    .textarea-wrap.drag-over textarea {
+      border-color: rgba(193, 215, 255, 0.28);
+      box-shadow: 0 0 0 4px rgba(193, 215, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button,
+    .toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      padding: 11px 16px;
+      font: inherit;
+      font-size: 0.92rem;
+      line-height: 1;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:hover,
+    .toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      display: none;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f7f4ee;
+      transition: transform var(--transition);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    .toggle input:checked + .toggle-switch {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .toggle input:checked + .toggle-switch::after {
+      transform: translateX(18px);
+    }
+
+    .preview-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    }
+
+    .stat-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .palette-strip {
+      display: flex;
+      min-height: 86px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .strip-segment {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 24px;
+    }
+
+    .strip-segment.has-alpha {
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.08) 75%),
+        linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.08) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .strip-segment::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--swatch-color);
+    }
+
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .swatch-card {
+      display: grid;
+      grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+    }
+
+    .swatch-block {
+      position: relative;
+      min-height: 108px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .swatch-block.has-alpha {
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.08) 75%),
+        linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.08) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .swatch-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--swatch-color);
+    }
+
+    .swatch-code-overlay {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--overlay-text-color) 12%, transparent);
+      color: var(--overlay-text-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      border: 1px solid color-mix(in srgb, var(--overlay-text-color) 16%, transparent);
+    }
+
+    .swatch-meta {
+      display: grid;
+      align-content: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .swatch-code {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+
+    .swatch-label,
+    .swatch-line,
+    .swatch-index {
+      color: var(--muted);
+      line-height: 1.55;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .swatch-label {
+      color: var(--muted-strong);
+      font-size: 0.94rem;
+    }
+
+    .swatch-line {
+      font-size: 0.88rem;
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      textarea {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 28px 14px 48px;
+      }
+
+      .panel-inner {
+        padding: 18px;
+      }
+
+      .panel-header,
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .swatch-card {
+        grid-template-columns: 1fr;
+      }
+
+      .swatch-block {
+        min-height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Single-file utility</p>
+      <h1>Palette Extractor</h1>
+      <p>Paste messy notes, color explorations, annotated specs, or raw text. Every valid hex code is extracted instantly, preserved in sequence, and turned into a clean visual palette.</p>
+    </header>
+
+    <main class="workspace">
+      <section class="panel">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Source Input</h2>
+              <p class="panel-subtitle">Supports 3, 6, and optional 8-digit hex values inside mixed text.</p>
+            </div>
+            <div class="drop-hint">Drop a <code>.txt</code> file here</div>
+          </div>
+
+          <div class="textarea-wrap" id="dropZone">
+            <textarea id="sourceInput" spellcheck="false" placeholder="#06080D — absolute base, blue-black
+#0A1220 — deep cobalt-black
+#0B1A22 — deep teal-black
+#101A2A"></textarea>
+          </div>
+
+          <div class="controls">
+            <label class="toggle" for="dedupeToggle">
+              <input id="dedupeToggle" type="checkbox">
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span>Remove duplicates</span>
+            </label>
+            <button id="copyButton" type="button">Copy all hex codes</button>
+            <button id="jsonButton" type="button">Download JSON</button>
+            <button id="txtButton" type="button">Download TXT</button>
+            <button id="clearButton" type="button">Clear</button>
+          </div>
+
+          <p class="footer-note">The original text is saved locally in your browser, so your working notes remain in place after refresh.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Live Palette</h2>
+              <p class="panel-subtitle">Ordered exactly as extracted from the source.</p>
+            </div>
+          </div>
+
+          <div class="preview-stack">
+            <div class="stats">
+              <div class="stat-card">
+                <span class="stat-label">Total Colors</span>
+                <span class="stat-value" id="totalCount">10</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Unique Colors</span>
+                <span class="stat-value" id="uniqueCount">10</span>
+              </div>
+            </div>
+
+            <div class="palette-strip" id="paletteStrip" aria-label="Palette strip">
+        <div class="strip-segment " style="--swatch-color: rgba(7, 9, 15, 1.0000)" title="#07090F — near black with a blue undertone. Not pure black, not grey. Slightly mineral"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(13, 26, 46, 1.0000)" title="#0D1A2E — → #0a1f2a — very dark cobalt to very dark teal. Almost invisible as separate colors, felt as depth"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(10, 31, 42, 1.0000)" title="#0A1F2A — #0d1a2e → — very dark cobalt to very dark teal. Almost invisible as separate colors, felt as depth"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(0, 194, 184, 1.0000)" title="#00C2B8 — the dominant accent. Used for particle trails, blueprint lines, luminance events"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(0, 229, 212, 1.0000)" title="#00E5D4 — brighter version, used only at peak glow moments"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(26, 111, 255, 1.0000)" title="#1A6FFF — cobalt. Structural lines, certain boundary moments"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(122, 184, 245, 1.0000)" title="#7AB8F5 — ice. The wave bloom, softest luminance"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(123, 94, 167, 1.0000)" title="#7B5EA7 — used once, very sparingly. Maybe the exit field. Creates the feeling of something unresolved"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(232, 230, 224, 1.0000)" title="#E8E6E0 — warm white. Not pure white. Has a tiny amount of warmth so it doesn&#39;t feel clinical"></div>
+      
+        <div class="strip-segment " style="--swatch-color: rgba(90, 90, 106, 1.0000)" title="#5A5A6A — secondary text. Cool mid-grey"></div>
+      </div>
+            <div class="cards" id="swatchCards">
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(7, 9, 15, 1.0000); --overlay-text-color: #F7F3EA;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#07090F</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 1 · line 2</div>
+              <div class="swatch-code">#07090F</div>
+              <div class="swatch-label">near black with a blue undertone. Not pure black, not grey. Slightly mineral</div>
+              <div class="swatch-line">#07090f — near black with a blue undertone. Not pure black, not grey. Slightly mineral.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(13, 26, 46, 1.0000); --overlay-text-color: #F7F3EA;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#0D1A2E</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 2 · line 4</div>
+              <div class="swatch-code">#0D1A2E</div>
+              <div class="swatch-label">→ #0a1f2a — very dark cobalt to very dark teal. Almost invisible as separate colors, felt as depth</div>
+              <div class="swatch-line">#0d1a2e → #0a1f2a — very dark cobalt to very dark teal. Almost invisible as separate colors, felt as depth.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(10, 31, 42, 1.0000); --overlay-text-color: #F7F3EA;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#0A1F2A</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 3 · line 4</div>
+              <div class="swatch-code">#0A1F2A</div>
+              <div class="swatch-label">#0d1a2e → — very dark cobalt to very dark teal. Almost invisible as separate colors, felt as depth</div>
+              <div class="swatch-line">#0d1a2e → #0a1f2a — very dark cobalt to very dark teal. Almost invisible as separate colors, felt as depth.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(0, 194, 184, 1.0000); --overlay-text-color: #111318;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#00C2B8</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 4 · line 6</div>
+              <div class="swatch-code">#00C2B8</div>
+              <div class="swatch-label">the dominant accent. Used for particle trails, blueprint lines, luminance events</div>
+              <div class="swatch-line">#00c2b8 — the dominant accent. Used for particle trails, blueprint lines, luminance events.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(0, 229, 212, 1.0000); --overlay-text-color: #111318;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#00E5D4</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 5 · line 7</div>
+              <div class="swatch-code">#00E5D4</div>
+              <div class="swatch-label">brighter version, used only at peak glow moments</div>
+              <div class="swatch-line">#00e5d4 — brighter version, used only at peak glow moments.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(26, 111, 255, 1.0000); --overlay-text-color: #F7F3EA;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#1A6FFF</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 6 · line 9</div>
+              <div class="swatch-code">#1A6FFF</div>
+              <div class="swatch-label">cobalt. Structural lines, certain boundary moments</div>
+              <div class="swatch-line">#1a6fff — cobalt. Structural lines, certain boundary moments.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(122, 184, 245, 1.0000); --overlay-text-color: #111318;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#7AB8F5</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 7 · line 10</div>
+              <div class="swatch-code">#7AB8F5</div>
+              <div class="swatch-label">ice. The wave bloom, softest luminance</div>
+              <div class="swatch-line">#7ab8f5 — ice. The wave bloom, softest luminance.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(123, 94, 167, 1.0000); --overlay-text-color: #F7F3EA;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#7B5EA7</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 8 · line 12</div>
+              <div class="swatch-code">#7B5EA7</div>
+              <div class="swatch-label">used once, very sparingly. Maybe the exit field. Creates the feeling of something unresolved</div>
+              <div class="swatch-line">#7b5ea7 — used once, very sparingly. Maybe the exit field. Creates the feeling of something unresolved.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(232, 230, 224, 1.0000); --overlay-text-color: #111318;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#E8E6E0</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 9 · line 14</div>
+              <div class="swatch-code">#E8E6E0</div>
+              <div class="swatch-label">warm white. Not pure white. Has a tiny amount of warmth so it doesn't feel clinical</div>
+              <div class="swatch-line">#e8e6e0 — warm white. Not pure white. Has a tiny amount of warmth so it doesn't feel clinical.</div>
+            </div>
+          </article>
+        
+          <article class="swatch-card">
+            <div class="swatch-block " style="--swatch-color: rgba(90, 90, 106, 1.0000); --overlay-text-color: #F7F3EA;">
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">#5A5A6A</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color 10 · line 15</div>
+              <div class="swatch-code">#5A5A6A</div>
+              <div class="swatch-label">secondary text. Cool mid-grey</div>
+              <div class="swatch-line">#5a5a6a — secondary text. Cool mid-grey.</div>
+            </div>
+          </article>
+        </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // App state and DOM wiring
+    const STORAGE_KEY = "palette-extractor-source";
+    const HEX_REGEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g;
+
+    const sourceInput = document.getElementById("sourceInput");
+    const dedupeToggle = document.getElementById("dedupeToggle");
+    const copyButton = document.getElementById("copyButton");
+    const jsonButton = document.getElementById("jsonButton");
+    const txtButton = document.getElementById("txtButton");
+    const clearButton = document.getElementById("clearButton");
+    const totalCount = document.getElementById("totalCount");
+    const uniqueCount = document.getElementById("uniqueCount");
+    const paletteStrip = document.getElementById("paletteStrip");
+    const swatchCards = document.getElementById("swatchCards");
+    const dropZone = document.getElementById("dropZone");
+
+    const sampleText = [
+      "#06080D — absolute base, blue-black",
+      "#0A1220 — deep cobalt-black",
+      "#0B1A22 — deep teal-black",
+      "#101A2A"
+    ].join("\n");
+
+    sourceInput.value = localStorage.getItem(STORAGE_KEY) || sampleText;
+
+    function normalizeHex(hex) {
+      return hex.trim().toUpperCase();
+    }
+
+    function parseHexToRgba(hex) {
+      const normalized = normalizeHex(hex).slice(1);
+
+      if (normalized.length === 3) {
+        const [r, g, b] = normalized.split("").map((char) => parseInt(char + char, 16));
+        return { r, g, b, a: 1 };
+      }
+
+      if (normalized.length === 6) {
+        return {
+          r: parseInt(normalized.slice(0, 2), 16),
+          g: parseInt(normalized.slice(2, 4), 16),
+          b: parseInt(normalized.slice(4, 6), 16),
+          a: 1
+        };
+      }
+
+      if (normalized.length === 8) {
+        return {
+          r: parseInt(normalized.slice(0, 2), 16),
+          g: parseInt(normalized.slice(2, 4), 16),
+          b: parseInt(normalized.slice(4, 6), 16),
+          a: parseInt(normalized.slice(6, 8), 16) / 255
+        };
+      }
+
+      return { r: 0, g: 0, b: 0, a: 1 };
+    }
+
+    function rgbaCss(hex) {
+      const { r, g, b, a } = parseHexToRgba(hex);
+      return `rgba(${r}, ${g}, ${b}, ${a.toFixed(4)})`;
+    }
+
+    function hasAlpha(hex) {
+      return normalizeHex(hex).length === 9 && !normalizeHex(hex).endsWith("FF");
+    }
+
+    function contrastTextColor(hex) {
+      const { r, g, b, a } = parseHexToRgba(hex);
+      const composite = {
+        r: Math.round(r * a + 10 * (1 - a)),
+        g: Math.round(g * a + 13 * (1 - a)),
+        b: Math.round(b * a + 18 * (1 - a))
+      };
+
+      const luminance = [composite.r, composite.g, composite.b]
+        .map((channel) => {
+          const value = channel / 255;
+          return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        })
+        .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+
+      return luminance > 0.36 ? "#111318" : "#F7F3EA";
+    }
+
+    function inferLabel(line, hex) {
+      const withoutHex = line.replace(hex, " ");
+      const cleaned = withoutHex
+        .replace(/^[\s\-–—:|,.;/\\]+|[\s\-–—:|,.;/\\]+$/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+
+      if (!cleaned) {
+        return "";
+      }
+
+      return cleaned;
+    }
+
+    // Extraction and transformation
+    function extractPalette(text, removeDuplicates) {
+      const lines = text.split(/\r?\n/);
+      const items = [];
+      const seen = new Set();
+
+      lines.forEach((line, lineIndex) => {
+        const matches = line.matchAll(HEX_REGEX);
+
+        for (const match of matches) {
+          const hex = normalizeHex(match[0]);
+
+          if (removeDuplicates && seen.has(hex)) {
+            continue;
+          }
+
+          seen.add(hex);
+
+          items.push({
+            hex,
+            label: inferLabel(line, match[0]),
+            line: line.trim(),
+            lineNumber: lineIndex + 1
+          });
+        }
+      });
+
+      return items;
+    }
+
+    function uniqueCountFor(items) {
+      return new Set(items.map((item) => item.hex)).size;
+    }
+
+    // Rendering and export helpers
+    function renderPalette(items, originalText) {
+      totalCount.textContent = items.length;
+      uniqueCount.textContent = uniqueCountFor(extractPalette(originalText, false));
+
+      copyButton.disabled = items.length === 0;
+      jsonButton.disabled = items.length === 0;
+      txtButton.disabled = items.length === 0;
+
+      if (items.length === 0) {
+        paletteStrip.innerHTML = "";
+        swatchCards.innerHTML = `
+          <div class="empty-state">
+            No valid hex colors detected yet.<br>
+            Paste text, notes, or a <code>.txt</code> file and the palette will appear here instantly.
+          </div>
+        `;
+        return;
+      }
+
+      paletteStrip.innerHTML = items.map((item) => `
+        <div
+          class="strip-segment ${hasAlpha(item.hex) ? "has-alpha" : ""}"
+          style="--swatch-color: ${rgbaCss(item.hex)}"
+          title="${item.hex}${item.label ? " — " + escapeHtml(item.label) : ""}"
+        ></div>
+      `).join("");
+
+      swatchCards.innerHTML = items.map((item, index) => {
+        const overlayTextColor = contrastTextColor(item.hex);
+        const codeColor = item.hex;
+        const labelHtml = item.label ? `<div class="swatch-label">${escapeHtml(item.label)}</div>` : "";
+        const lineHtml = item.line && item.line !== item.hex
+          ? `<div class="swatch-line">${escapeHtml(item.line)}</div>`
+          : "";
+
+        return `
+          <article class="swatch-card">
+            <div
+              class="swatch-block ${hasAlpha(item.hex) ? "has-alpha" : ""}"
+              style="--swatch-color: ${rgbaCss(item.hex)}; --overlay-text-color: ${overlayTextColor};"
+            >
+              <div class="swatch-fill"></div>
+              <div class="swatch-code-overlay">${escapeHtml(codeColor)}</div>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-index">Color ${index + 1} · line ${item.lineNumber}</div>
+              <div class="swatch-code">${escapeHtml(codeColor)}</div>
+              ${labelHtml}
+              ${lineHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function currentItems() {
+      return extractPalette(sourceInput.value, dedupeToggle.checked);
+    }
+
+    function refresh() {
+      const text = sourceInput.value;
+      localStorage.setItem(STORAGE_KEY, text);
+      renderPalette(currentItems(), text);
+    }
+
+    async function copyAllHexCodes() {
+      const hexCodes = currentItems().map((item) => item.hex).join("\n");
+      if (!hexCodes) return;
+
+      const previousLabel = copyButton.textContent;
+
+      try {
+        await navigator.clipboard.writeText(hexCodes);
+        copyButton.textContent = "Copied";
+      } catch (error) {
+        const temp = document.createElement("textarea");
+        temp.value = hexCodes;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        copyButton.textContent = "Copied";
+      }
+
+      window.setTimeout(() => {
+        copyButton.textContent = previousLabel;
+      }, 1200);
+    }
+
+    function downloadJson() {
+      const items = currentItems();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totalColors: items.length,
+        uniqueColors: new Set(items.map((item) => item.hex)).size,
+        colors: items
+      };
+
+      downloadFile("palette-extractor.json", JSON.stringify(payload, null, 2), "application/json");
+    }
+
+    function downloadTxt() {
+      const text = currentItems()
+        .map((item) => item.hex)
+        .join("\n");
+
+      downloadFile("palette-extractor.txt", text, "text/plain;charset=utf-8");
+    }
+
+    function handleFiles(fileList) {
+      const [file] = Array.from(fileList || []);
+      if (!file || !/\.txt$/i.test(file.name)) {
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        sourceInput.value = String(reader.result || "");
+        refresh();
+      };
+      reader.readAsText(file);
+    }
+
+    // Event listeners
+    sourceInput.addEventListener("input", refresh);
+    dedupeToggle.addEventListener("change", refresh);
+    copyButton.addEventListener("click", copyAllHexCodes);
+    jsonButton.addEventListener("click", downloadJson);
+    txtButton.addEventListener("click", downloadTxt);
+    clearButton.addEventListener("click", () => {
+      sourceInput.value = "";
+      refresh();
+      sourceInput.focus();
+    });
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      dropZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropZone.classList.add("drag-over");
+      });
+    });
+
+    ["dragleave", "dragend", "drop"].forEach((eventName) => {
+      dropZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropZone.classList.remove("drag-over");
+      });
+    });
+
+    dropZone.addEventListener("drop", (event) => {
+      if (event.dataTransfer?.files?.length) {
+        handleFiles(event.dataTransfer.files);
+      } else {
+        const text = event.dataTransfer?.getData("text");
+        if (text) {
+          sourceInput.value = text;
+          refresh();
+        }
+      }
+    });
+
+    sourceInput.addEventListener("paste", () => {
+      window.setTimeout(refresh, 0);
+    });
+
+    refresh();
+  </script>
+
+
+</body></html>
